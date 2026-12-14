@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentina Cardona | Portafolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f6f1ea 0%, #efe7dc 100%);
+      color: #3f3a36;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .desktop {
+      position: relative;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(126, 117, 108, 0.18);
+      border-radius: 18px;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 8px 30px rgba(63, 58, 54, 0.08);
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .top-links {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      color: #6f665f;
+    }
+
+    .top-links span {
+      background: #f7f3ee;
+      border: 1px solid #ded3c8;
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 120px);
+      gap: 22px 18px;
+      padding-top: 110px;
+      padding-left: 10px;
+      width: fit-content;
+    }
+
+    .icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .icon:hover {
+      transform: translateY(-4px);
+    }
+
+    .folder-shape {
+      width: 72px;
+      height: 56px;
+      background: #dfe8dc;
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(79, 90, 76, 0.12);
+      border: 1px solid #cdd9ca;
+    }
+
+    .folder-shape::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 10px;
+      width: 28px;
+      height: 14px;
+      background: #dfe8dc;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid #cdd9ca;
+      border-bottom: none;
+    }
+
+    .icon p {
+      font-size: 13px;
+      line-height: 1.3;
+      color: #514a45;
+    }
+
+    .note, .polaroid, .tag {
+      position: absolute;
+      box-shadow: 0 10px 25px rgba(63, 58, 54, 0.08);
+    }
+
+    .note {
+      right: 110px;
+      top: 120px;
+      width: 210px;
+      background: #f8e9c7;
+      padding: 18px;
+      border-radius: 8px;
+      transform: rotate(-3deg);
+      border: 1px solid rgba(150, 120, 60, 0.12);
+    }
+
+    .note h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .note p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #5e554f;
+    }
+
+    .polaroid {
+      right: 310px;
+      bottom: 90px;
+      width: 190px;
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      transform: rotate(4deg);
+    }
+
+    .polaroid .photo {
+      width: 100%;
+      height: 180px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #d9e5d6, #f0dbd4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6a625c;
+      font-size: 14px;
+      text-align: center;
+      padding: 14px;
+    }
+
+    .polaroid p {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #6d655f;
+      text-align: center;
+    }
+
+    .tag {
+      left: 260px;
+      bottom: 120px;
+      background: #e9ddd1;
+      color: #5f5751;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transform: rotate(-6deg);
+      font-size: 13px;
+      border: 1px solid #d9cabd;
+    }
+
+    .window {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(780px, calc(100% - 32px));
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(140, 130, 120, 0.2);
+      border-radius: 22px;
+      box-shadow: 0 24px 50px rgba(51, 44, 38, 0.16);
+      display: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    .window.active {
+      display: block;
+    }
+
+    .window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-bottom: 1px solid #ece4db;
+      background: rgba(249, 246, 242, 0.8);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #f3a6a6; }
+    .yellow { background: #f1d58d; }
+    .green { background: #a8d6b2; }
+
+    .window-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5b544e;
+    }
+
+    .close-btn {
+      border: none;
+      background: #ede4da;
+      color: #5c534d;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .window-body {
+      padding: 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .hero-box {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .hero-card {
+      background: #faf7f3;
+      border: 1px solid #ebe1d7;
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .hero-card h1 {
+      font-size: 30px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      color: #3f3a36;
+    }
+
+    .hero-card p {
+      line-height: 1.7;
+      color: #5c554f;
+      font-size: 15px;
+    }
+
+    .small-card {
+      background: #ffffff;
+      border: 1px solid #ebe1d7;
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .small-card h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #e7efe4;
+      color: #566150;
+      font-size: 13px;
+      border: 1px solid #d5e0d1;
+    }
+
+    .section-title {
+      margin-bottom: 16px;
+      font-size: 22px;
+      color: #433c37;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 1px solid #ece3da;
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+    }
+
+    .project-card::before {
+      content: "✦";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      color: #d5a89f;
+      font-size: 14px;
+    }
+
+    .project-card h4 {
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #5f5751;
+    }
+
+    .project-card span {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #8c7f76;
+      background: #f6f0ea;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      background: #fff;
+      border: 1px solid #ece3da;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .footer-note {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(125, 115, 105, 0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 12px;
+      color: #6d655f;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .desktop {
+        padding-bottom: 80px;
+      }
+
+      .icons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .note, .polaroid, .tag {
+        position: static;
+        transform: none;
+        margin-top: 18px;
+      }
+
+      .hero-box {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-note {
+        position: static;
+        transform: none;
+        width: fit-content;
+        margin: 24px auto 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="topbar">
+      <div class="brand">Valentina Cardona — Portfolio</div>
+      <div class="top-links">
+        <span>Comunicación</span>
+        <span>Contenido</span>
+        <span>Social Media</span>
+      </div>
+    </div>
+
+    <div class="icons-grid">
+      <div class="icon" onclick="openWindow('about')">
+        <div class="folder-shape"></div>
+        <p>Sobre mí</p>
+      </div>
+
+      <div class="icon" onclick="openWindow('experience')">
+        <div class="folder-shape"></div>
+        <p>Experiencia</p>
+      </div>
+
+      <div class="icon" onclick="openWindow('projects')">
+        <div class="folder-shape"></div>
+        <p>Proyectos</p>
+      </div>
+
+      <div class="icon" onclick="openWindow('contact')">
+        <div class="folder-shape"></div>
+        <p>Contacto</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <h3>Notas creativas</h3>
+      <p>
+        Comunicadora social y periodista con experiencia en creación de contenido,
+        social media, estrategia digital y producción audiovisual.
+      </p>
+    </div>
+
+    <div class="polaroid">
+      <div class="photo">Aquí luego podemos poner tu foto o una imagen de tu trabajo</div>
+      <p>ideas, estrategia, contenido & storytelling</p>
+    </div>
+
+    <div class="tag">portafolio visual + profesional</div>
+
+    <div class="footer-note">
+      Haz clic en las carpetas para explorar
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="window" id="about">
+    <div class="window-header">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="window-title">Sobre mí</div>
+      <button class="close-btn" onclick="closeWindow('about')">Cerrar</button>
+    </div>
+    <div class="window-body">
+      <div class="hero-box">
+        <div class="hero-card">
+          <h1>Hola, soy Valentina Cardona</h1>
+          <p>
+            Soy comunicadora social y periodista, enfocada en creación de contenido,
+            gestión de redes sociales, producción audiovisual y marketing digital.
+            Me interesa construir marcas con identidad, estrategia y una comunicación
+            visual coherente.
+          </p>
+          <div class="chips">
+            <div class="chip">Storytelling</div>
+            <div class="chip">Copywriting</div>
+            <div class="chip">Canva</div>
+            <div class="chip">Premiere</div>
+            <div class="chip">CapCut</div>
+            <div class="chip">Social Media</div>
+          </div>
+        </div>
+
+        <div class="small-card">
+          <h3>Perfil</h3>
+          <p style="line-height:1.7; color:#5f5751;">
+            Me gusta combinar estrategia, creatividad y sensibilidad visual para
+            desarrollar contenidos útiles, atractivos y alineados con cada marca.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="window" id="experience">
+    <div class="window-header">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="window-title">Experiencia</div>
+      <button class="close-btn" onclick="closeWindow('experience')">Cerrar</button>
+    </div>
+    <div class="window-body">
+      <h2 class="section-title">Experiencia profesional</h2>
+      <div class="cards">
+        <div class="project-card">
+          <h4>Millenium Brokers</h4>
+          <p>
+            Gestión de contenido, redes sociales y estrategia para una marca enfocada
+            en interiorismo, pisos y remodelación.
+          </p>
+          <span>Contenido + estrategia</span>
+        </div>
+
+        <div class="project-card">
+          <h4>Eleven Eleven</h4>
+          <p>
+            Creación de piezas y campañas para peluquería, servicios de color, promociones
+            y contenido audiovisual para redes.
+          </p>
+          <span>Social media</span>
+        </div>
+
+        <div class="project-card">
+          <h4>SONO</h4>
+          <p>
+            Apoyo en comunicación institucional, contenidos sobre musicoterapia, proyectos
+            e impacto en salud.
+          </p>
+          <span>Comunicación</span>
+        </div>
+
+        <div class="project-card">
+          <h4>Stunet Education</h4>
+          <p>
+            Desarrollo de contenido para estudios en el exterior, reels, copys y apoyo
+            estratégico para redes.
+          </p>
+          <span>Contenido digital</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="window" id="projects">
+    <div class="window-header">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="window-title">Proyectos</div>
+      <button class="close-btn" onclick="closeWindow('projects')">Cerrar</button>
+    </div>
+    <div class="window-body">
+      <h2 class="section-title">Proyectos destacados</h2>
+      <div class="cards">
+        <div class="project-card">
+          <h4>Contenido para interiorismo</h4>
+          <p>
+            Creación de reels, copys y piezas visuales para mostrar proyectos, materiales
+            y procesos de remodelación.
+          </p>
+          <span>Millenium Brokers</span>
+        </div>
+
+        <div class="project-card">
+          <h4>Campañas promocionales</h4>
+          <p>
+            Desarrollo de ideas de contenido para promociones estacionales, servicios y
+            visibilidad de marca.
+          </p>
+          <span>Eleven Eleven</span>
+        </div>
+
+        <div class="project-card">
+          <h4>Comunicación institucional</h4>
+          <p>
+            Piezas enfocadas en impacto, investigación y divulgación para públicos más
+            amplios.
+          </p>
+          <span>SONO</span>
+        </div>
+
+        <div class="project-card">
+          <h4>Reels y storytelling</h4>
+          <p>
+            Propuestas audiovisuales con enfoque narrativo, estético y estratégico para
+            redes sociales.
+          </p>
+          <span>Portafolio creativo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="window" id="contact">
+    <div class="window-header">
+      <div class="dots">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+      <div class="window-title">Contacto</div>
+      <button class="close-btn" onclick="closeWindow('contact')">Cerrar</button>
+    </div>
+    <div class="window-body">
+      <h2 class="section-title">Hablemos</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <span>tucorreo@email.com</span>
+        </div>
+        <div class="contact-item">
+          <strong>Instagram / Portafolio visual</strong>
+          <span>@tuusuario</span>
+        </div>
+        <div class="contact-item">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/tuusuario</span>
+        </div>
+        <div class="contact-item">
+          <strong>Ubicación</strong>
+          <span>Bogotá, Colombia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openWindow(id) {
+      document.querySelectorAll('.window').forEach(window => {
+        window.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeWindow(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+  </script>
+</body>
+</html>
